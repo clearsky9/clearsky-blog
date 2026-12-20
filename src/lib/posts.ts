@@ -13,6 +13,53 @@ export function postPath(id: string): string {
   return withBase(`posts/${id}/`);
 }
 
+export interface CategorySummary {
+  name: string;
+  count: number;
+}
+
+export function getCategorySummaries(posts: Post[]): CategorySummary[] {
+  const counts = new Map<string, number>();
+
+  for (const post of posts) {
+    for (const category of post.data.categories) {
+      counts.set(category, (counts.get(category) ?? 0) + 1);
+    }
+  }
+
+  return [...counts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'));
+}
+
+export function postsInCategory(posts: Post[], category: string): Post[] {
+  return posts.filter((post) => post.data.categories.includes(category));
+}
+
+export function categoryPath(name: string): string {
+  return withBase(`categories/${encodeURIComponent(name)}/`);
+}
+
+export interface PostYearGroup {
+  year: number;
+  posts: Post[];
+}
+
+export function groupPostsByYear(posts: Post[]): PostYearGroup[] {
+  const groups = new Map<number, Post[]>();
+
+  for (const post of posts) {
+    const year = post.data.pubDate.getUTCFullYear();
+    const group = groups.get(year) ?? [];
+    group.push(post);
+    groups.set(year, group);
+  }
+
+  return [...groups.entries()]
+    .map(([year, group]) => ({ year, posts: group }))
+    .sort((a, b) => b.year - a.year);
+}
+
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }

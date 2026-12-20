@@ -1,0 +1,40 @@
+---
+import { categoryPath, formatDateCompact, isoDate, postPath, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ol class="post-list">
+  {
+    posts.map((post, index) => (
+      <li>
+        <article class="post-row">
+          <div class="post-meta">
+            <span class="post-index-number">{String(index + 1).padStart(2, '0')}</span>
+            <time datetime={isoDate(post.data.pubDate)}>{formatDateCompact(post.data.pubDate)}</time>
+          </div>
+          <div class="post-main">
+            <div class="post-categories" aria-label="文章分类">
+              {post.data.categories.map((category) => (
+                <a class="category-chip" href={categoryPath(category)}>
+                  {category}
+                </a>
+              ))}
+            </div>
+            <h3 class="post-title">
+              <a href={postPath(post.id)}>{post.data.title}</a>
+            </h3>
+            {post.data.description && <p class="post-summary">{post.data.description}</p>}
+          </div>
+          <svg class="post-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7M9 7h8v8" />
+          </svg>
+        </article>
+      </li>
+    ))
+  }
+</ol>

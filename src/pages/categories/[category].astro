@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import {
+  getCategorySummaries,
+  getPublishedPosts,
+  postsInCategory,
+  type Post,
+} from '../../lib/posts';
+import { withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+
+  return getCategorySummaries(posts).map((category) => ({
+    params: { category: category.name },
+    props: {
+      category: category.name,
+      posts: postsInCategory(posts, category.name),
+    },
+  }));
+}
+
+interface Props {
+  category: string;
+  posts: Post[];
+}
+
+const { category, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`分类：${category}`}
+  description={`${category} 分类下的全部已发布文章。`}
+  section="category"
+>
+  <section class="listing-shell container-wide">
+    <header class="listing-header">
+      <a class="back-link listing-back" href={withBase('/categories/')}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M16 10H5M9.5 5.5 5 10l4.5 4.5"></path>
+        </svg>
+        全部分类
+      </a>
+      <p class="eyebrow">Category</p>
+      <h1 class="page-title">{category}</h1>
+      <p class="listing-lead">共 {posts.length} 篇已发布文章，按发布日期从新到旧排列。</p>
+    </header>
+
+    <div class="listing-content">
+      <h2 class="sr-only">分类文章列表</h2>
+      {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty-state">这个分类下还没有文章。</p>}
+    </div>
+  </section>
+</BaseLayout>

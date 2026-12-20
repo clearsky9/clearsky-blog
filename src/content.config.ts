@@ -11,6 +11,10 @@ const posts = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       draft: z.boolean().default(false),
+      categories: z
+        .array(z.string().trim().min(1, '分类不能为空'))
+        .min(1, '至少填写一个分类')
+        .transform((values) => [...new Set(values)]),
     })
     .strict(),
 });

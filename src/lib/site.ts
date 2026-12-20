@@ -5,6 +5,20 @@ export const SITE = {
   language: 'zh-CN',
 } as const;
 
+export interface SocialLink {
+  label: string;
+  href: string;
+}
+
+export const PROFILE: {
+  avatar: string;
+  socialLinks: SocialLink[];
+} = {
+  // 头像和社交链接先留空，侧栏会显示占位。填写示例见 README。
+  avatar: '',
+  socialLinks: [],
+};
+
 function normalizedBase(): string {
   const base = import.meta.env.BASE_URL;
   return base.endsWith('/') ? base : `${base}/`;

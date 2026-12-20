@@ -7,6 +7,7 @@ import {
   getPublishedPosts,
   isoDate,
   readingMinutes,
+  categoryPath,
   type Post,
 } from '../../lib/posts';
 import { SITE, withBase } from '../../lib/site';
@@ -37,15 +38,15 @@ const minutes = readingMinutes(post.body);
   publishedTime={post.data.pubDate}
   modifiedTime={post.data.updatedDate}
 >
-  <article class="article-shell container-wide">
+  <article class="article-shell container-wide" data-pagefind-body>
     <header class="article-header">
-      <a class="back-link" href={withBase('/')}>
+      <a class="back-link" href={withBase('/')} data-pagefind-ignore>
         <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
           <path d="M16 10H5M9.5 5.5 5 10l4.5 4.5"></path>
         </svg>
         回到首页
       </a>
-      <div class="article-meta">
+      <div class="article-meta" data-pagefind-ignore>
         <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
         <span class="meta-dot" aria-hidden="true"></span>
         <span>约 {minutes} 分钟</span>
@@ -58,7 +59,12 @@ const minutes = readingMinutes(post.body);
           )
         }
       </div>
-      <h1 class="article-title">{post.data.title}</h1>
+      <div class="article-categories" aria-label="文章分类" data-pagefind-ignore>
+        {post.data.categories.map((category) => (
+          <a class="category-chip" href={categoryPath(category)}>{category}</a>
+        ))}
+      </div>
+      <h1 class="article-title" data-pagefind-meta="title">{post.data.title}</h1>
       {post.data.description && <p class="article-description">{post.data.description}</p>}
     </header>
 
@@ -68,7 +74,7 @@ const minutes = readingMinutes(post.body);
       <Content />
     </div>
 
-    <footer class="article-footer">
+    <footer class="article-footer" data-pagefind-ignore>
       <span class="article-end-mark" aria-hidden="true"></span>
       <a class="back-link" href={withBase('/')}>
         <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">

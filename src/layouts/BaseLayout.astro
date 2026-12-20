@@ -1,10 +1,19 @@
 ---
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
-import SiteHeader from '../components/SiteHeader.astro';
+import SiteSidebar from '../components/SiteSidebar.astro';
 import { SITE, canonicalUrl, stripBase, withBase } from '../lib/site';
 
-type Section = 'home' | 'post' | 'about' | 'notfound';
+type Section =
+  | 'home'
+  | 'post'
+  | 'categories'
+  | 'category'
+  | 'archive'
+  | 'search'
+  | 'links'
+  | 'about'
+  | 'notfound';
 
 interface Props {
   title?: string;
@@ -63,15 +72,18 @@ const faviconUrl = withBase('/favicon.svg');
     {type === 'article' && modifiedTime && (
       <meta property="article:modified_time" content={modifiedTime.toISOString()} />
     )}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
     <div class="page-shell">
-      <SiteHeader section={section} />
-      <main id="main-content" class="site-main">
-        <slot />
-      </main>
-      <SiteFooter />
+      <SiteSidebar section={section} />
+      <div class="page-content">
+        <main id="main-content" class="site-main">
+          <slot />
+        </main>
+        <SiteFooter />
+      </div>
     </div>
   </body>
 </html>
