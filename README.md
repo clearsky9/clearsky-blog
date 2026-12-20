@@ -112,4 +112,8 @@ src/
 └─ content.config.ts  文章字段校验
 ```
 
-规划文档在 [docs/personal-blog-plan.md](docs/personal-blog-plan.md) 和 [docs/personal-blog-implementation-plan.md](docs/personal-blog-implementation-plan.md)。
+规划文档：
+
+- [个人博客搭建方案](docs/personal-blog-plan.md)
+- [个人博客实施计划](docs/personal-blog-implementation-plan.md)
+- [参考站功能分析与功能完善计划](docs/feature-enhancement-plan.md)
