@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatDate,
+  formatDateCompact,
+  getPublishedPosts,
+  isoDate,
+  readingMinutes,
+  type Post,
+} from '../../lib/posts';
+import { SITE, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description ?? SITE.description}
+  section="post"
+  type="article"
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate}
+>
+  <article class="article-shell container-wide">
+    <header class="article-header">
+      <a class="back-link" href={withBase('/')}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M16 10H5M9.5 5.5 5 10l4.5 4.5"></path>
+        </svg>
+        回到首页
+      </a>
+      <div class="article-meta">
+        <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>约 {minutes} 分钟</span>
+        {
+          post.data.updatedDate && (
+            <>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span>更新于 {formatDateCompact(post.data.updatedDate)}</span>
+            </>
+          )
+        }
+      </div>
+      <h1 class="article-title">{post.data.title}</h1>
+      {post.data.description && <p class="article-description">{post.data.description}</p>}
+    </header>
+
+    <hr class="article-rule" />
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      <span class="article-end-mark" aria-hidden="true"></span>
+      <a class="back-link" href={withBase('/')}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M16 10H5M9.5 5.5 5 10l4.5 4.5"></path>
+        </svg>
+        返回文章列表
+      </a>
+    </footer>
+  </article>
+</BaseLayout>

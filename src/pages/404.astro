@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+---
+
+<BaseLayout title="页面未找到" description="这个地址没有对应的文章或页面。" section="notfound" noindex>
+  <section class="not-found container-wide" aria-labelledby="not-found-title">
+    <div class="not-found-art" aria-hidden="true">
+      <span class="not-found-number">404</span>
+      <span class="not-found-sun"></span>
+      <span class="not-found-wave"></span>
+    </div>
+    <div class="not-found-copy">
+      <p class="eyebrow">Page not found</p>
+      <h1 id="not-found-title">这一页，还没有被写下。</h1>
+      <p>可能是地址变了，也可能这个链接从来没有存在过。</p>
+      <a class="button-link" href={withBase('/')}>
+        回到首页
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

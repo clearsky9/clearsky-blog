@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDateCompact, getPublishedPosts, isoDate, postPath } from '../lib/posts';
+import { SITE } from '../lib/site';
+
+const posts = await getPublishedPosts();
+const latestPost = posts[0];
+---
+
+<BaseLayout section="home">
+  <section class="hero container-wide" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Personal notes &amp; essays</p>
+      <h1 id="hero-title">
+        把想记住的，<br />
+        <span class="hero-accent">写在这里。</span>
+      </h1>
+      <p class="hero-lead">{SITE.description}</p>
+      {
+        latestPost && (
+          <a class="hero-link" href={postPath(latestPost.id)}>
+            从最新一篇读起
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" />
+            </svg>
+          </a>
+        )
+      }
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 360" focusable="false">
+        <circle class="hero-art__orbit hero-art__orbit--outer" cx="180" cy="150" r="122"></circle>
+        <circle class="hero-art__orbit hero-art__orbit--inner" cx="180" cy="150" r="102"></circle>
+        <g class="hero-art__rays" transform="translate(180 150)">
+          <line x1="0" y1="-79" x2="0" y2="-96" transform="rotate(-75)"></line>
+          <line x1="0" y1="-79" x2="0" y2="-96" transform="rotate(-50)"></line>
+          <line x1="0" y1="-79" x2="0" y2="-96" transform="rotate(-25)"></line>
+          <line x1="0" y1="-79" x2="0" y2="-96"></line>
+          <line x1="0" y1="-79" x2="0" y2="-96" transform="rotate(25)"></line>
+          <line x1="0" y1="-79" x2="0" y2="-96" transform="rotate(50)"></line>
+          <line x1="0" y1="-79" x2="0" y2="-96" transform="rotate(75)"></line>
+        </g>
+        <circle class="hero-art__sun" cx="180" cy="150" r="61"></circle>
+        <g class="hero-art__waves">
+          <path d="M18 234c52-14 93 0 162 0s110-14 162 0"></path>
+          <path d="M28 254c55-10 93 0 152 0s97-10 152 0"></path>
+          <path d="M40 274c50-8 85 0 140 0s90-8 140 0"></path>
+        </g>
+        <g class="hero-art__dots">
+          <circle cx="82" cy="76" r="2"></circle>
+          <circle cx="294" cy="94" r="1.6"></circle>
+          <circle cx="310" cy="176" r="1.3"></circle>
+          <circle cx="58" cy="178" r="1.4"></circle>
+        </g>
+      </svg>
+      <span class="hero-art__caption">Notes under a clear sky</span>
+    </div>
+  </section>
+
+  <section class="post-index container-wide" aria-labelledby="posts-heading">
+    <div class="section-heading">
+      <h2 id="posts-heading">文章</h2>
+      <p>{String(posts.length).padStart(2, '0')} 篇</p>
+    </div>
+
+    {
+      posts.length > 0 ? (
+        <ol class="post-list">
+          {posts.map((post, index) => (
+            <li>
+              <a class="post-row" href={postPath(post.id)}>
+                <span class="post-meta">
+                  <span class="post-index-number">{String(index + 1).padStart(2, '0')}</span>
+                  <time datetime={isoDate(post.data.pubDate)}>{formatDateCompact(post.data.pubDate)}</time>
+                </span>
+                <span class="post-main">
+                  <span class="post-title">{post.data.title}</span>
+                  {post.data.description && <span class="post-summary">{post.data.description}</span>}
+                </span>
+                <svg class="post-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="empty-state">还没有文章。第一篇文章发布后，会出现在这里。</p>
+      )
+    }
+  </section>
+</BaseLayout>

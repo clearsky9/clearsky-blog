@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../lib/site';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.name} 和这个站点。`} section="about">
+  <article class="about-shell container-wide">
+    <header class="page-header">
+      <p class="eyebrow">About this place</p>
+      <h1 class="page-title">关于</h1>
+    </header>
+
+    <div class="about-layout">
+      <p class="about-opener">你好，欢迎来到 {SITE.name}。</p>
+      <div class="about-copy">
+        <p>这里是一个个人文章展示页，用来放一些关于技术、阅读和日常的思考。</p>
+        <p>
+          文章不追热点，只在有值得留下的东西时更新。你可以从首页开始读，也可以直接订阅
+          <a href={withBase('/rss.xml')}>RSS</a>。
+        </p>
+        <p>这个站点没有评论区，也不需要登录。页面全部预先生成，只负责把文章安静地显示出来。</p>
+      </div>
+
+      <dl class="about-facts">
+        <div>
+          <dt>写作</dt>
+          <dd>Markdown</dd>
+        </div>
+        <div>
+          <dt>生成</dt>
+          <dd>Astro 静态页面</dd>
+        </div>
+        <div>
+          <dt>托管</dt>
+          <dd>GitHub Pages</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+</BaseLayout>
